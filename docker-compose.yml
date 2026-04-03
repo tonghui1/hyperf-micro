@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "9501:9501"
+    networks:
+      - app-network
+
+  ai-service:
+    build: ./ai-service
+    container_name: ai-service
+    ports:
+      - "9502:9502"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
